@@ -679,7 +679,7 @@ def not_found():
 def main():
     if OUT.exists():
         for child in OUT.iterdir():
-            if child.name == "Ali-Alzahrani-CV.pdf":
+            if child.name in ("Ali-Alzahrani-CV.pdf", "ai-projects"):
                 continue
             shutil.rmtree(child) if child.is_dir() else child.unlink()
     OUT.mkdir(exist_ok=True)
