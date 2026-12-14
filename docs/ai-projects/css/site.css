@@ -351,6 +351,10 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
   .panel .tech-btn .btn-ic { width: 15px; height: 15px; }
   .navbtn.next .hand { width: 120px; height: 30px; }
   .navbtn.next .nav-title { font-size: 21px; }
+  /* Back shows its arrow and label only (the project name is still read out), so a long name
+     never wraps up into the note's buttons */
+  .navbtn.prev { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .navbtn.prev .nav-title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 
 /* the smallest phones sideways (iPhone SE, mini): both buttons still sit on one row */

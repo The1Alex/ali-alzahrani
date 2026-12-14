@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ali Alzahrani · AI projects</title>
+<meta name="description" content="Ali Alzahrani: the AI projects I have built, as a map of small 3D scenes. Prepared for my AI Engineer application at Wisayah.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e5dccc">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23e5dccc'/%3E%3Cpath d='M32 9c1.7 12.4 6.9 18.2 18.6 23-11.7 4.8-16.9 10.6-18.6 23-1.7-12.4-6.9-18.2-18.6-23C25.1 27.2 30.3 21.4 32 9z' fill='%23fedb2b' stroke='%23171512' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ali Alzahrani · AI projects, prepared for Wisayah">
+<meta property="og:description" content="I direct machines. Here's what we've built: my AI projects, as small 3D scenes. Prepared for my AI Engineer application at Wisayah.">
+<meta property="og:url" content="https://the1alex.github.io/ali-alzahrani/ai-projects/wisayah/">
+<meta property="og:image" content="https://the1alex.github.io/ali-alzahrani/ai-projects/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I direct machines. Here's what we've built. A small 3D laptop scene with a yellow spark rising from it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://the1alex.github.io/ali-alzahrani/ai-projects/assets/share.jpg">
+<link rel="canonical" href="https://the1alex.github.io/ali-alzahrani/ai-projects/">
+<link rel="preload" href="../fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="preload" href="../fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Prepared for Wisayah: a small paper note in the header, centred on the buttons' line */
+.prepared {
+  position: absolute; left: 50%; top: calc(max(var(--pad-y), env(safe-area-inset-top)) + 20px);
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 18px; margin: 0; padding: 8px 24px 8px 26px;
+  border-radius: 999px; border: 1px solid rgba(23, 21, 18, .09);
+  background: rgba(252, 249, 242, .92);
+  box-shadow: 0 1px 1px rgba(70, 52, 28, .05), 0 14px 32px -16px rgba(70, 52, 28, .30);
+  white-space: nowrap; pointer-events: none;
+  animation: prepared-in 1.2s var(--ease) .3s both;
+}
+.prepared-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.prepared-eyebrow { font: 600 9.5px/1 var(--sans); letter-spacing: .17em; text-transform: uppercase; color: var(--ink-3); }
+.prepared-line { font: italic 400 17px/1 var(--serif); letter-spacing: -.005em; color: var(--ink); }
+.prepared-rule { width: 1px; height: 36px; background: rgba(23, 21, 18, .16); flex: none; }
+.prepared img { display: block; width: auto; height: 40px; flex: none; }
+@keyframes prepared-in { from { opacity: 0; transform: translate(-50%, calc(-50% - 8px)); } }
+/* not enough room beside the name and buttons: the note sits just under them, centred */
+@media (max-width: 940px) and (min-height: 561px), (max-aspect-ratio: 1/1) {
+  .prepared { top: calc(max(var(--pad-y), env(safe-area-inset-top)) + 40px + 10px); transform: translateX(-50%);
+    gap: 13px; padding: 6px 17px 6px 19px; }
+  @keyframes prepared-in { from { opacity: 0; transform: translate(-50%, -8px); } }
+  .prepared-eyebrow { font-size: 9px; letter-spacing: .15em; }
+  .prepared-line { font-size: 15px; }
+  .prepared-rule { height: 28px; }
+  .prepared img { height: 31px; }
+  /* the map page: its title moves down to make room for the note */
+  .home-inner { padding-top: calc(clamp(96px, 13vh, 140px) + 48px); }
+}
+/* phones: one slim line ("Prepared for" and the logo), tucked under the name and buttons, so it
+   stays clear of every scene */
+@media (max-width: 599px) and (max-aspect-ratio: 1/1) {
+  .prepared { top: calc(max(var(--pad-y), env(safe-area-inset-top)) + 36px + 6px); gap: 11px; padding: 5px 15px 5px 16px; }
+  .prepared-eyebrow { display: none; }
+  .prepared-line { font-size: 14.5px; }
+  .prepared-rule { height: 19px; }
+  .prepared img { height: 24px; }
+  .home-inner { padding-top: calc(clamp(96px, 13vh, 140px) + 36px); }
+}
+/* phones held sideways: back on the buttons' line, a little smaller */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .prepared { gap: 11px; padding: 5px 15px 5px 16px; }
+  .prepared-eyebrow { font-size: 8px; }
+  .prepared-line { font-size: 14px; }
+  .prepared-rule { height: 24px; }
+  .prepared img { height: 27px; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) and (max-width: 720px) {
+  .prepared-eyebrow { display: none; }
+  .prepared-rule { height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .prepared { animation: none; } }
+</style>
+</head>
+<body class="in-world">
+  <canvas id="world" role="img" aria-label="3D scene"></canvas>
+
+  <header class="top">
+    <a id="home-link" class="name" href="#">Ali Alzahrani</a>
+    <p class="prepared">
+      <span class="prepared-text"><span class="prepared-eyebrow">AI Engineer application</span><span class="prepared-line">Prepared for</span></span>
+      <span class="prepared-rule" aria-hidden="true"></span>
+      <img src="assets/wisayah-logo.png" width="315" height="102" alt="Wisayah">
+    </p>
+    <nav class="actions" aria-label="Site">
+      <a id="to-map" class="pill ghost world-only" href="#">Map</a>
+      <a class="pill" href="https://www.linkedin.com/in/ali-alzahrani-one" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main id="home" tabindex="-1" aria-labelledby="hero">
+    <div class="home-inner">
+      <div class="hero-row">
+        <h1 id="hero" class="hero">Map of my AI projects</h1>
+        <button id="start" class="start" type="button">
+          <span>Start</span>
+          <svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 22 C 34 14, 70 15, 110 20"/><path d="M97 10 L111 20 L96 30"/></svg>
+        </button>
+      </div>
+      <svg id="journey" role="group" aria-label="Map of my AI projects in date order"></svg>
+    </div>
+  </main>
+
+  <div id="panels"></div>
+  <noscript><div class="noscript"><p class="tag">Ali Alzahrani · AI projects</p><h1>I direct machines. Here's what we've built.</h1><p>This site shows my AI projects as small 3D scenes and needs JavaScript. You can find me on <a href="https://www.linkedin.com/in/ali-alzahrani-one">LinkedIn</a>.</p></div></noscript>
+
+  <nav id="stepper" class="world-only" aria-label="Projects">
+    <button id="prev" class="navbtn prev" type="button" hidden>
+      <svg class="hand" viewBox="0 0 120 40" aria-hidden="true"><path d="M116 21 C 86 14, 50 16, 10 20"/><path d="M23 10 L9 20 L24 30"/></svg>
+      <span class="nav-text"><span class="nav-label">Back</span> <span class="nav-title"></span></span>
+    </button>
+    <button id="minimap" class="minimap" type="button" aria-label="Back to the map"><svg viewBox="0 0 90 46" aria-hidden="true"></svg></button>
+    <button id="next" class="navbtn next" type="button" hidden>
+      <span class="nav-text"><span class="nav-label">Next</span> <span class="nav-title"></span></span>
+      <svg class="hand" viewBox="0 0 184 44" aria-hidden="true"><path d="M4 25 C 52 14, 112 16, 172 22"/><path d="M155 8 L174 22 L154 36"/></svg>
+    </button>
+  </nav>
+
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+  <div id="loader" aria-hidden="true"><span></span></div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
