@@ -23,58 +23,36 @@
 <link rel="preload" href="../fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/fonts.css">
 <link rel="stylesheet" href="../css/site.css">
-<link rel="preload" href="../fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Prepared for Wisayah: a small paper note in the header, centred on the buttons' line */
+/* Prepared for Wisayah: no card, straight on the page's cream, in the site's own label style
+   (the same small capitals as NEXT), with the logo beneath, centred on the buttons' line */
 .prepared {
   position: absolute; left: 50%; top: calc(max(var(--pad-y), env(safe-area-inset-top)) + 20px);
   transform: translate(-50%, -50%);
-  display: flex; align-items: center; gap: 18px; margin: 0; padding: 8px 24px 8px 26px;
-  border-radius: 999px; border: 1px solid rgba(23, 21, 18, .09);
-  background: rgba(252, 249, 242, .92);
-  box-shadow: 0 1px 1px rgba(70, 52, 28, .05), 0 14px 32px -16px rgba(70, 52, 28, .30);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0;
   white-space: nowrap; pointer-events: none;
   animation: prepared-in 1.2s var(--ease) .3s both;
 }
-.prepared-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.prepared-eyebrow { font: 600 9.5px/1 var(--sans); letter-spacing: .17em; text-transform: uppercase; color: var(--ink-3); }
-.prepared-line { font: italic 400 17px/1 var(--serif); letter-spacing: -.005em; color: var(--ink); }
-.prepared-rule { width: 1px; height: 36px; background: rgba(23, 21, 18, .16); flex: none; }
-.prepared img { display: block; width: auto; height: 40px; flex: none; }
-@keyframes prepared-in { from { opacity: 0; transform: translate(-50%, calc(-50% - 8px)); } }
-/* not enough room beside the name and buttons: the note sits just under them, centred */
-@media (max-width: 940px) and (min-height: 561px), (max-aspect-ratio: 1/1) {
-  .prepared { top: calc(max(var(--pad-y), env(safe-area-inset-top)) + 40px + 10px); transform: translateX(-50%);
-    gap: 13px; padding: 6px 17px 6px 19px; }
-  @keyframes prepared-in { from { opacity: 0; transform: translate(-50%, -8px); } }
-  .prepared-eyebrow { font-size: 9px; letter-spacing: .15em; }
-  .prepared-line { font-size: 15px; }
-  .prepared-rule { height: 28px; }
-  .prepared img { height: 31px; }
-  /* the map page: its title moves down to make room for the note */
-  .home-inner { padding-top: calc(clamp(96px, 13vh, 140px) + 48px); }
-}
-/* phones: one slim line ("Prepared for" and the logo), tucked under the name and buttons, so it
-   stays clear of every scene */
+.prepared-eyebrow, .prepared-rule { display: none; }
+.prepared-text { display: block; }
+.prepared-line { display: block; font: 600 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+.prepared img { display: block; width: auto; height: 36px; flex: none; }
+@keyframes prepared-in { from { opacity: 0; transform: translate(-50%, calc(-50% - 6px)); } }
+/* phones: one slim line just under the name and buttons, clear of every scene */
 @media (max-width: 599px) and (max-aspect-ratio: 1/1) {
-  .prepared { top: calc(max(var(--pad-y), env(safe-area-inset-top)) + 36px + 6px); gap: 11px; padding: 5px 15px 5px 16px; }
-  .prepared-eyebrow { display: none; }
-  .prepared-line { font-size: 14.5px; }
-  .prepared-rule { height: 19px; }
+  .prepared { top: calc(max(var(--pad-y), env(safe-area-inset-top)) + 36px + 10px); transform: translateX(-50%);
+    flex-direction: row; gap: 10px; }
+  @keyframes prepared-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+  .prepared-line { font-size: 10px; letter-spacing: .16em; }
   .prepared img { height: 24px; }
-  .home-inner { padding-top: calc(clamp(96px, 13vh, 140px) + 36px); }
+  /* the map page: its title moves down a little to make room */
+  .home-inner { padding-top: calc(clamp(96px, 13vh, 140px) + 26px); }
 }
-/* phones held sideways: back on the buttons' line, a little smaller */
+/* phones held sideways: one line, on the buttons' line */
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) {
-  .prepared { gap: 11px; padding: 5px 15px 5px 16px; }
-  .prepared-eyebrow { font-size: 8px; }
-  .prepared-line { font-size: 14px; }
-  .prepared-rule { height: 24px; }
-  .prepared img { height: 27px; }
-}
-@media (max-height: 560px) and (min-aspect-ratio: 1/1) and (max-width: 720px) {
-  .prepared-eyebrow { display: none; }
-  .prepared-rule { height: 20px; }
+  .prepared { flex-direction: row; gap: 10px; }
+  .prepared-line { font-size: 10px; letter-spacing: .16em; }
+  .prepared img { height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .prepared { animation: none; } }
 </style>
