@@ -30,6 +30,12 @@ a { color: inherit; }
    buttons melts into the cream, and the bottom text always sits on a calm ground */
 body::before { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 17vh; pointer-events: none; z-index: 1;
   background: linear-gradient(to bottom, rgba(229,220,204,0), rgba(229,220,204,.86) 62%, rgba(229,220,204,.97)); }
+/* phones and tall screens: the next diorama down the map stands nearer the camera and would show
+   behind the Back and Next buttons, so here the haze is taller and closes fully under the note */
+@media (max-aspect-ratio: 1/1) {
+  body::before { height: calc(156px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgba(229,220,204,0) 0, rgba(229,220,204,.3) 10%, rgba(229,220,204,.72) 22%, rgba(229,220,204,.93) 32%, rgb(229,220,204) 42%); }
+}
 /* a soft studio vignette over the world and the home page */
 body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1;
   background: radial-gradient(130% 100% at 62% 42%, rgba(0,0,0,0) 58%, rgba(70,52,28,.075) 100%); }
